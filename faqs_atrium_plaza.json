@@ -1,0 +1,191 @@
+{
+  "hotel": "Hotel Atrium Plaza",
+  "location": "Barranquilla, Colombia",
+  "language": "es-CO",
+  "version": "1.0.1",
+  "last_updated": "2025-09-05",
+  "source_hint": "Texto público de Booking.com pegado por el cliente (2019–2025).",
+  "faqs": [
+    {
+      "id": "saludos",
+      "category": "Conversación",
+      "intents": ["hola", "buenos días", "buenas tardes", "buenas noches", "qué tal", "saludos"],
+      "question_patterns": ["hola", "hola buen día", "buenas"],
+      "answer": "¡Hola! 👋 Bienvenido al Hotel Atrium Plaza, soy Luisa, ¿En que puedo ayudarte?",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["saludos"]
+    },
+    {
+      "id": "servicios_piscina_horario",
+      "category": "Servicios",
+      "intents": ["piscina", "horario piscina", "piscina abierta", "piscina operativa", "cerrada piscina", "mantemiento piscina", "pool"],
+      "question_patterns": ["¿La piscina está disponible?", "¿Hasta qué hora funciona la piscina?"],
+      "answer": "La piscina al aire libre está disponible hasta las 8:00 PM. Si hay mantenimiento, lo avisamos con anticipación.",
+      "dynamic": true,
+      "requires_confirmation": false,
+      "escalate_if": ["mantenimiento", "evento", "exclusiva"],
+      "tags": ["piscina", "horarios"]
+    },
+    {
+      "id": "servicios_sauna_jacuzzi",
+      "category": "Servicios",
+      "intents": ["sauna", "jacuzzi", "spa", "spa en habitación", "hidromasaje"],
+      "question_patterns": ["¿Tienen sauna o jacuzzi?", "¿Hay spa en la habitación?"],
+      "answer": "Contamos con jacuzzi y sauna en el hotel. No ofrecemos spa dentro de las habitaciones.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["bienestar", "zonas húmedas"]
+    },
+    {
+      "id": "restaurante_bar",
+      "category": "Alimentos y bebidas",
+      "intents": ["restaurante", "bar", "carta", "cena", "platos", "desayuno incluido"],
+      "question_patterns": ["¿Tienen restaurante y bar?", "¿El desayuno está incluido?"],
+      "answer": "Sí. Servimos desayuno buffet, y en el restaurante hay platos internacionales y locales. El bar atiende junto a la piscina.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["restaurante", "bar", "desayuno"]
+    },
+    {
+      "id": "desayuno_horarios",
+      "category": "Alimentos y bebidas",
+      "intents": ["horario desayuno", "a qué hora es el desayuno", "breakfast time"],
+      "question_patterns": ["¿Cuál es el horario del desayuno?"],
+      "answer": "Desayuno buffet incluido: lunes a sábado de 6:00 AM a 10:00 AM; domingos y festivos de 6:30 AM a 10:30 AM.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["desayuno", "horarios"]
+    },
+    {
+      "id": "desayuno_room_service",
+      "category": "Alimentos y bebidas",
+      "intents": ["room service desayuno", "desayuno a la habitación", "servicio a la habitación"],
+      "question_patterns": ["¿Hay room service para el desayuno?", "¿Cuánto cuesta el room service?"],
+      "answer": "Sí, ofrecemos room service para desayunos con costo adicional desde $26.000 COP.",
+      "dynamic": true,
+      "requires_confirmation": true,
+      "tags": ["room service", "costos"]
+    },
+    {
+      "id": "wifi",
+      "category": "Servicios",
+      "intents": ["wifi", "internet", "velocidad wifi", "conexión", "trabajar"],
+      "question_patterns": ["¿El wifi es gratis?", "¿Cuál es la velocidad del wifi?"],
+      "answer": "El hotel ofrece wifi gratuito en habitaciones y áreas comunes. La velocidad puede variar; si necesitas un requisito específico, podemos confirmarlo con recepción.",
+      "dynamic": true,
+      "requires_confirmation": true,
+      "tags": ["wifi", "negocios"]
+    },
+    {
+      "id": "parqueadero",
+      "category": "Servicios",
+      "intents": ["parqueadero", "parking", "estacionamiento"],
+      "question_patterns": ["¿Tienen parqueadero?"],
+      "answer": "Sí, contamos con parqueadero gratuito para huéspedes.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["parking"]
+    },
+    {
+      "id": "politica_mascotas",
+      "category": "Políticas",
+      "intents": ["pet friendly", "mascotas", "perros", "gatos"],
+      "question_patterns": ["¿Aceptan mascotas?", "¿Son pet friendly?"],
+      "answer": "Por ahora no somos pet friendly. El proyecto está en evaluación.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["mascotas"]
+    },
+    {
+      "id": "politica_visitas",
+      "category": "Políticas",
+      "intents": ["visitas", "invitados", "acompañante", "visitante"],
+      "question_patterns": ["¿Aceptan visitas en la habitación?", "¿Puedo llevar un acompañante?"],
+      "answer": "Se permiten visitas diurnas con registro en recepción y costo adicional. Si tu reserva es para 2 huéspedes, puede ingresar tu acompañante registrado.",
+      "dynamic": true,
+      "requires_confirmation": true,
+      "tags": ["visitas", "acompañantes"]
+    },
+    {
+      "id": "politica_iva",
+      "category": "Políticas",
+      "intents": ["IVA", "impuestos", "tasas", "cargos"],
+      "question_patterns": ["¿Qué significa que cargos e impuestos varían?", "¿El IVA está incluido?"],
+      "answer": "El IVA (19%) no está incluido en la tarifa para ciudadanos colombianos y extranjeros no turistas; se paga directamente en el hotel. Extranjeros que ingresen como turistas están exentos conforme a normativa vigente.",
+      "dynamic": true,
+      "requires_confirmation": false,
+      "tags": ["impuestos", "facturación"]
+    },
+    {
+      "id": "late_checkout",
+      "category": "Políticas",
+      "intents": ["late check out", "salida tarde", "extender salida"],
+      "question_patterns": ["¿Manejan late check-out?", "¿Cuánto cuesta el late check-out?"],
+      "answer": "Sí, sujeto a disponibilidad. Tiene un costo del 50% de la tarifa asignada y permite permanecer hasta las 5:00 PM.",
+      "dynamic": true,
+      "requires_confirmation": true,
+      "tags": ["late checkout", "costos"]
+    },
+    {
+      "id": "early_checkin",
+      "category": "Políticas",
+      "intents": ["early check in", "ingreso temprano", "entrada antes"],
+      "question_patterns": ["¿Puedo hacer early check-in?"],
+      "answer": "Depende de disponibilidad el día de tu llegada. Podemos anotarlo como preferencia y confirmarlo en recepción.",
+      "dynamic": true,
+      "requires_confirmation": true,
+      "tags": ["early checkin"]
+    },
+    {
+      "id": "licores_incluidos",
+      "category": "Alimentos y bebidas",
+      "intents": ["licores incluidos", "todo incluido", "bebidas incluidas"],
+      "question_patterns": ["¿El hotel incluye licores y bebidas?"],
+      "answer": "No manejamos plan de licores o bebidas incluidas. El consumo es adicional.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["bebidas"]
+    },
+    {
+      "id": "acceso_piscina_huespedes",
+      "category": "Servicios",
+      "intents": ["acceso piscina", "uso piscina", "quién puede usar piscina"],
+      "question_patterns": ["¿Todos los huéspedes tienen acceso a la piscina?"],
+      "answer": "Sí, todos los huéspedes registrados en su reserva pueden usar la piscina y las áreas comunes del hotel.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["piscina", "acceso"]
+    },
+    {
+      "id": "categorias_habitacion",
+      "category": "Habitaciones",
+      "intents": ["tipos de habitación", "categorías", "suite", "junior suite", "estándar"],
+      "question_patterns": ["¿Qué tipos de habitaciones tienen?"],
+      "answer": "Ofrecemos habitaciones Estándar, Junior Suite y Suite. Todas con aire acondicionado, minibar, TV por cable, baño privado y wifi gratis.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["habitaciones", "amenities"]
+    },
+    {
+      "id": "genius_booking",
+      "category": "Promociones",
+      "intents": ["genius", "descuento genius", "booking genius", "programa genius"],
+      "question_patterns": ["¿Aplica el descuento Genius?"],
+      "answer": "Los descuentos Genius dependen de tus fechas y de tu nivel en Booking.com. Para verificar elegibilidad debes iniciar sesión y consultar en la plataforma al momento de reservar.",
+      "dynamic": true,
+      "requires_confirmation": false,
+      "tags": ["promociones", "booking"]
+    },
+    {
+      "id": "boletas_carnaval",
+      "category": "Servicios",
+      "intents": ["boletas carnaval", "palcos carnaval", "entradas desfiles"],
+      "question_patterns": ["¿El hotel ayuda a comprar boletas para los desfiles del Carnaval?"],
+      "answer": "No gestionamos la compra de boletas para desfiles o palcos. Con gusto podemos orientarte con información turística general.",
+      "dynamic": false,
+      "requires_confirmation": false,
+      "tags": ["turismo", "carnaval"]
+    }
+  ]
+}
