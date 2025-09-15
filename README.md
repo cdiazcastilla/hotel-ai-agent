@@ -1,3 +1,9 @@
+
+PARA PROBARLO: +1 415 523 8886
+
+with code: join flow-atom
+
+
 # Hotel Atrium AI Bot
 
 Este proyecto es un **chatbot para hotel** desarrollado con **Flask** y **Twilio WhatsApp API**.  
